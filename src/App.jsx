@@ -17,7 +17,10 @@ export default function App() {
               💼 SWE (AI/ML) Intern at PM Accelerator
             </div>
             <div className="status-badge">
-              🎓 M.S. Urban Data Science Graduate from NYU CUSP
+              🎓 M.S. Urban Data Science, NYU CUSP
+            </div>
+            <div className="status-badge">
+              🎓 B.Tech Computer Science & Engineering, Manipal University Jaipur
             </div>
           </div>
 
@@ -60,7 +63,7 @@ export default function App() {
             <img src={profilePic} alt="Divya Natekar" className="about-photo" />
             <div className="about-info">
               <p>
-                I am a recent graduate from the Center for Urban Science + Progress (CUSP) at New York University, holding an M.S. in Urban Data Science. My expertise spans Data Science & Analytics, Machine Learning, and Artificial Intelligence, with a strong focus on productionizing intelligent software systems.
+                I am a recent graduate from the Center for Urban Science + Progress (CUSP) at New York University, holding an M.S. in Urban Data Science. Before NYU, I earned a B.Tech in Computer Science and Engineering from Manipal University Jaipur, specializing in Cloud Computing. My expertise spans Data Science & Analytics, Machine Learning, and Artificial Intelligence, with a strong focus on productionizing intelligent software systems.
               </p>
               <p style={{ marginTop: '0.75rem' }}>
                 During my tenure at NYU, I specialized in processing high-dimensional 3D geospatial datasets (LiDAR point clouds) and developing multi-agent simulation frameworks. As a recipient of the prestigious CUSP Experiential Learning Scholarship 2025, I conducted grant-funded research on spatial noise filtering and 3D point cloud classification.
@@ -218,6 +221,32 @@ export default function App() {
               <span className="tag-item" style={{ background: 'var(--accent-tea-light)', color: 'var(--text-headers)', fontWeight: 700 }}>
                 🏆 CUSP Experiential Scholar 2025
               </span>
+              <span className="tag-item">Machine Learning for Cities</span>
+              <span className="tag-item">Urban Computing & Artificial Intelligence</span>
+              <span className="tag-item">Applied Data Science</span>
+              <span className="tag-item">Advanced Spatial Analytics</span>
+              <span className="tag-item">Virtual & Augmented Reality</span>
+              <span className="tag-item">Data Governance, Ethics & Privacy</span>
+            </div>
+          </div>
+
+          <div className="exp-card">
+            <div className="exp-header">
+              <span className="exp-title">B.Tech in Computer Science and Engineering</span>
+              <span className="exp-period">July 2019 – July 2023</span>
+            </div>
+            <div className="exp-company">
+              Manipal University Jaipur — Jaipur, India | Specialization: Cloud Computing
+            </div>
+            <div className="tag-list" style={{ marginTop: '0.75rem' }}>
+              <span className="tag-item">Data Structures & Algorithms</span>
+              <span className="tag-item">Design & Analysis of Algorithms</span>
+              <span className="tag-item">Operating Systems</span>
+              <span className="tag-item">Database Management Systems</span>
+              <span className="tag-item">Computer Networks</span>
+              <span className="tag-item">AI & Soft Computing</span>
+              <span className="tag-item">Machine Learning</span>
+              <span className="tag-item">Cloud Computing & Virtualization</span>
             </div>
           </div>
         </section>
