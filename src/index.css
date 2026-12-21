@@ -1,35 +1,48 @@
-/* Soft, minimal theme. Colours live in the tokens below. */
+/* Futuristic "scan" theme: deep navy, cyan accent, point cloud in viridis
+   (the colour map LiDAR plots often use). Colours live in the tokens below. */
 :root {
-  --bg: #f7f4ee;
-  --surface: #fffdf9;
-  --surface-soft: #f0ebe2;
-  --line: #e6dfd3;
-  --ink: #2f2a26;
-  --muted: #776e66;
-  --accent: #9a7556;
-  --accent-soft: #efe5d9;
-  --cloud-low: #d2c3b0;
-  --cloud-high: #93a88f;
-  --shadow: 0 1px 2px rgba(47, 42, 38, 0.04), 0 8px 28px rgba(47, 42, 38, 0.06);
-  --radius: 22px;
-  --serif: 'Fraunces', Georgia, serif;
+  --bg: #f2f5f9;
+  --surface: #ffffff;
+  --surface-soft: #e8eef5;
+  --line: #d5dee9;
+  --ink: #0b1220;
+  --muted: #56667c;
+  --accent: #0a8f86;
+  --accent-soft: #dff3f1;
+  --on-accent: #ffffff;
+  --grid: rgba(11, 18, 32, 0.045);
+  --cloud-1: #3b528b;
+  --cloud-2: #21918c;
+  --cloud-3: #4fb45a;
+  --cloud-4: #c9a800;
+  --cloud-blend: source-over;
+  --bg-gradient: linear-gradient(160deg, #e8f5f4 0%, #eaf0fb 40%, #f1ebfb 72%, #e6f4f1 100%);
+  --shadow: 0 1px 2px rgba(11, 18, 32, 0.05), 0 10px 30px rgba(11, 18, 32, 0.08);
+  --radius: 18px;
+  --serif: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #1a1816;
-  --surface: #22201d;
-  --surface-soft: #2a2724;
-  --line: #36322e;
-  --ink: #efe9e1;
-  --muted: #a89f95;
-  --accent: #d2b394;
-  --accent-soft: #3a322a;
-  --cloud-low: #6f6357;
-  --cloud-high: #8ea38a;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 30px rgba(0, 0, 0, 0.25);
+  --bg: #060a12;
+  --surface: #0c1320;
+  --surface-soft: #111a2b;
+  --line: #1b2940;
+  --ink: #e6f0ff;
+  --muted: #8a9bb4;
+  --accent: #5ee6d8;
+  --accent-soft: #0e262c;
+  --on-accent: #04121a;
+  --grid: rgba(94, 230, 216, 0.045);
+  --cloud-1: #4a5bd4;
+  --cloud-2: #22b8a8;
+  --cloud-3: #7be070;
+  --cloud-4: #fde725;
+  --cloud-blend: lighter;
+  --bg-gradient: linear-gradient(160deg, #04121a 0%, #081332 35%, #1b0f3d 68%, #04262b 100%);
+  --shadow: 0 0 0 1px rgba(94, 230, 216, 0.04), 0 14px 40px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 
@@ -47,7 +60,13 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    var(--bg-gradient);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+  background-attachment: scroll, scroll, fixed;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
@@ -80,8 +99,8 @@ h2,
 h3 {
   font-family: var(--serif);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .container {
@@ -201,7 +220,31 @@ h3 {
 
 .hero h1 {
   font-size: clamp(3rem, 8vw, 5.6rem);
-  font-weight: 400;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+/* a laser line sweeping down the hero, like a scanner pass */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.55;
+  animation: sweep 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(92vh);
+  }
 }
 
 .tagline {
@@ -288,9 +331,9 @@ h3 {
 }
 
 .pill-primary {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .hero-photo {
@@ -298,7 +341,7 @@ h3 {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 6px solid var(--surface);
+  border: 4px solid var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -351,8 +394,8 @@ h3 {
   place-items: center;
   aspect-ratio: 16 / 9;
   background:
-    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--cloud-high) 45%, transparent), transparent 55%),
-    radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--cloud-low) 55%, transparent), transparent 60%),
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--cloud-2) 35%, transparent), transparent 55%),
+    radial-gradient(circle at 75% 70%, color-mix(in srgb, var(--cloud-1) 40%, transparent), transparent 60%),
     var(--surface-soft);
 }
 
@@ -472,8 +515,8 @@ h3 {
 }
 
 .filter.active {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .masonry {

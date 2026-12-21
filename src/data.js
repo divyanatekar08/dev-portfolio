@@ -1,5 +1,7 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
 import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
+import homieApp from './assets/projects/homie-app.jpg';
+import yourVillageDemo from './assets/projects/yourvillage-demo.jpg';
 
 export const profile = {
   name: 'Divya Natekar',
@@ -22,6 +24,7 @@ export const profile = {
 export const featured = [
   {
     id: 'homie',
+    image: homieApp,
     title: 'Homie AI',
     kicker: '1st place · PM Accelerator Cohort 11',
     description:
@@ -44,6 +47,7 @@ export const featured = [
   },
   {
     id: 'village',
+    image: yourVillageDemo,
     title: 'Your Village',
     kicker: 'Lead engineer · PM Accelerator',
     description:
@@ -55,6 +59,7 @@ export const featured = [
 export const projects = [
   {
     id: 'homie',
+    image: homieApp,
     title: 'Homie AI',
     description:
       'Agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas.',
@@ -64,6 +69,7 @@ export const projects = [
   },
   {
     id: 'village',
+    image: yourVillageDemo,
     title: 'Your Village',
     description:
       'AI relationship manager that turns voice memos into contacts, commitments and dates, then nudges you at the right time, grounded in versioned context snapshots.',

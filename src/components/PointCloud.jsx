@@ -72,9 +72,14 @@ export default function PointCloud() {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       const styles = getComputedStyle(canvas);
-      const low = styles.getPropertyValue('--cloud-low').trim() || '#b9a48f';
-      const high = styles.getPropertyValue('--cloud-high').trim() || '#8fa58c';
+      const stops = ['--cloud-1', '--cloud-2', '--cloud-3', '--cloud-4'].map(
+        (v, i) => styles.getPropertyValue(v).trim() || ['#3b528b', '#21918c', '#5ec962', '#fde725'][i],
+      );
+      const blend = styles.getPropertyValue('--cloud-blend').trim() || 'source-over';
+      // colour by height, like a LiDAR elevation plot
+      const colourFor = (y) => (y < 0.02 ? stops[0] : stops[Math.min(3, 1 + Math.floor((y / 1.05) * 3))]);
       ctx.clearRect(0, 0, w, h);
+      ctx.globalCompositeOperation = blend;
       const scale = Math.min(w * 0.5, h) * 0.5;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
@@ -92,10 +97,11 @@ export default function PointCloud() {
       projected.sort((a, b) => b[2] - a[2]);
       for (const [px, py, zz, y] of projected) {
         ctx.globalAlpha = 0.45 + 0.5 * (1 - (zz + 1) / 2);
-        ctx.fillStyle = y > 0.05 ? high : low;
+        ctx.fillStyle = colourFor(y);
         ctx.fillRect(px, py, 2.2, 2.2);
       }
       ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
     };
 
     const tick = () => {
