@@ -51,7 +51,7 @@ export const featured = [
   {
     id: 'village',
     image: yourVillageHome,
-    fit: 'contain',
+    fit: 'natural',
     title: 'Your Village',
     kicker: 'Lead engineer · PM Accelerator',
     description:
@@ -75,7 +75,7 @@ export const projects = [
   {
     id: 'village',
     image: yourVillageHome,
-    fit: 'contain',
+    fit: 'natural',
     title: 'Your Village',
     description:
       'AI relationship manager that turns voice memos into contacts, commitments and dates, then nudges you at the right time, grounded in versioned context snapshots.',
