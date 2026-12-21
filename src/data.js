@@ -37,7 +37,7 @@ export const featured = [
     title: 'Transient Object Removal in Urban LiDAR',
     kicker: 'NYU CUSP research · Experiential Learning Scholarship',
     description:
-      'Separating permanent buildings from pedestrians, vehicles and clutter in dense 3D scans of a Brooklyn intersection, using RANSAC filtering and spatial clustering.',
+      'Separating permanent buildings from pedestrians, vehicles and clutter in dense 3D scans of a Brooklyn intersection, using RANSAC and KNN classification.',
     image: lidarVoxels,
   },
   {
@@ -97,9 +97,9 @@ export const projects = [
     id: 'lidar',
     title: 'Transient Object Removal in Urban LiDAR',
     description:
-      'Dense 3D scans of the Jay St – Willoughby St intersection, filtered with RANSAC and K-Means clustering to keep buildings and remove moving clutter.',
+      'Dense 3D scans of the Jay St – Willoughby St intersection, filtered with RANSAC and KNN classification to keep buildings and remove moving clutter.',
     categories: ['research', 'spatial'],
-    tags: ['Python', 'RANSAC', 'K-Means', 'KNN', 'Point Clouds'],
+    tags: ['Python', 'Open3D', 'RANSAC', 'KNN', 'Point Clouds'],
     image: lidarPointCloud,
     links: [
       { label: 'GitHub', href: 'https://github.com/divyanatekar08/lidar-point-cloud' },
@@ -158,7 +158,7 @@ export const skills = [
     group: 'AI & LLMs',
     items: ['LLM Agents & Tool Calling', 'RAG', 'Guardrails', 'LLM Evaluation', 'Fine-Tuning (LoRA)', 'Embeddings', 'LiteLLM', 'PyTorch', 'TensorFlow'],
   },
-  { group: 'ML & Data', items: ['Agent-Based Simulation', 'Point Clouds (RANSAC, K-Means)', 'Spatial Analytics'] },
+  { group: 'ML & Data', items: ['Agent-Based Simulation', 'Point Clouds (RANSAC, KNN)', 'Spatial Analytics'] },
   { group: 'Backend', items: ['FastAPI', 'Server-Sent Events', 'REST APIs', 'Next.js', 'Spring Boot'] },
   { group: 'Data & Cloud', items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Alembic', 'Docker', 'Azure', 'Terraform', 'Kafka', 'Vercel'] },
   { group: 'Testing & Observability', items: ['pytest', 'mypy', 'Ruff', 'GitHub Actions', 'Langfuse', 'Sentry'] },
