@@ -34,25 +34,6 @@
 | Linting | oxlint |
 | Hosting | Vercel |
 
-## How it fits together
-
-```mermaid
-flowchart LR
-    subgraph SRC["Source: arrows show imports"]
-        direction TB
-        H["index.html"] --> MN["src/main.jsx"]
-        MN --> CSS["src/index.css<br/>styles and themes"]
-        MN --> APP["src/App.jsx<br/>page sections"]
-        APP --> DATA["src/data.js<br/>all site content"]
-        APP --> PC["src/components/PointCloud.jsx<br/>canvas animation"]
-        DATA --> IMG["src/assets/projects/<br/>project images"]
-    end
-    GH["git push to main"] --> VC["Vercel runs<br/>npm run build (Vite)"]
-    SRC -.-> VC
-    VC --> DIST["dist/<br/>static HTML, JS, CSS"]
-    DIST --> LIVE["divya-natekar-portfolio.vercel.app"]
-```
-
 ## Project structure
 
 ```text
