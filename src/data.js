@@ -1,6 +1,7 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
 import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
 import homieBeforeAfter from './assets/projects/homie-before-after.jpg';
+import homieAfter from './assets/projects/homie-after.jpg';
 import yourVillageHome from './assets/projects/yourvillage-home.png';
 import tomMap from './assets/projects/tom-nyc-map.jpg';
 import wildfireTiles from './assets/projects/wildfire-sentinel2-tiles.jpg';
@@ -64,8 +65,7 @@ export const featured = [
 export const projects = [
   {
     id: 'homie',
-    image: homieBeforeAfter,
-    fit: 'natural',
+    image: homieAfter,
     title: 'Homie AI',
     description:
       'Agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas.',

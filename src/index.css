@@ -540,14 +540,18 @@ h3 {
   color: var(--on-accent);
 }
 
+/* rows line up: every card in a row is the same height, every picture the same height */
 .masonry {
-  columns: 3 300px;
-  column-gap: 20px;
+  --gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  container-type: inline-size;
 }
 
 .project-card {
-  break-inside: avoid;
-  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
@@ -562,11 +566,33 @@ h3 {
 }
 
 .project-card .cover img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
+  height: calc((100cqw - 2 * var(--gap)) / 3 * 0.75);
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .masonry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-card .cover img {
+    height: calc((100cqw - var(--gap)) / 2 * 0.75);
+  }
+}
+
+@media (max-width: 560px) {
+  .masonry {
+    grid-template-columns: 1fr;
+  }
+  .project-card .cover img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 .project-body {
   padding: 22px 22px 20px;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -598,10 +624,12 @@ h3 {
 
 .project-links {
   display: flex;
+  margin-top: auto;
+  padding-top: 4px;
+  min-height: 29px;
   flex-wrap: wrap;
   gap: 14px;
   align-items: center;
-  margin-top: 4px;
 }
 
 .note {
