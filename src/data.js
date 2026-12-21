@@ -1,7 +1,8 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
 import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
 import homieApp from './assets/projects/homie-app.jpg';
-import yourVillageDemo from './assets/projects/yourvillage-demo.jpg';
+import yourVillageHome from './assets/projects/yourvillage-home.png';
+import tomMap from './assets/projects/tom-nyc-map.jpg';
 
 export const profile = {
   name: 'Divya Natekar',
@@ -40,6 +41,7 @@ export const featured = [
   },
   {
     id: 'tom',
+    image: tomMap,
     title: 'Thinking on the Move',
     kicker: 'NYU CUSP capstone · Downtown Brooklyn Partnership',
     description:
@@ -47,7 +49,8 @@ export const featured = [
   },
   {
     id: 'village',
-    image: yourVillageDemo,
+    image: yourVillageHome,
+    fit: 'contain',
     title: 'Your Village',
     kicker: 'Lead engineer · PM Accelerator',
     description:
@@ -69,7 +72,8 @@ export const projects = [
   },
   {
     id: 'village',
-    image: yourVillageDemo,
+    image: yourVillageHome,
+    fit: 'contain',
     title: 'Your Village',
     description:
       'AI relationship manager that turns voice memos into contacts, commitments and dates, then nudges you at the right time, grounded in versioned context snapshots.',
@@ -79,6 +83,7 @@ export const projects = [
   },
   {
     id: 'tom',
+    image: tomMap,
     title: 'Thinking on the Move',
     description:
       'LLM agent-based simulation of urban consumption choices, with synthetic personas across regional demographics choosing between real points of interest.',
@@ -98,50 +103,6 @@ export const projects = [
       { label: 'GitHub', href: 'https://github.com/divyanatekar08/lidar-point-cloud' },
       { label: '3D model', href: 'https://skfb.ly/6TPSy' },
     ],
-  },
-  {
-    id: 'retail',
-    title: 'Agentic Retail Platform',
-    description:
-      'AI-driven retail intelligence platform for spatial analytics, agentic workflows and real-time decision-making.',
-    categories: ['ai', 'spatial'],
-    tags: ['LangGraph', 'FastAPI', 'Polars'],
-    links: [{ label: 'GitHub', href: 'https://github.com/divyanatekar08/agentic-retail-platform' }],
-  },
-  {
-    id: 'copilot',
-    title: 'E-commerce Copilot Platform',
-    description:
-      'Real-time e-commerce engine with a LangGraph AI copilot, vector search and payments.',
-    categories: ['ai', 'fullstack'],
-    tags: ['FastAPI', 'PostgreSQL', 'LangGraph', 'Qdrant', 'Stripe'],
-    links: [{ label: 'GitHub', href: 'https://github.com/divyanatekar08/ecommerce-copilot-platform' }],
-  },
-  {
-    id: 'computer-use',
-    title: 'Computer-Use Automation',
-    description:
-      'Deterministic computer-use engine: an LLM visual discovery loop, multi-target locator fallbacks, typed capability artifacts and human-in-the-loop escalation.',
-    categories: ['ai'],
-    tags: ['TypeScript', 'LLM Agents', 'Automation'],
-    links: [{ label: 'GitHub', href: 'https://github.com/divyanatekar08/computer-use-automation' }],
-  },
-  {
-    id: 'wildfire',
-    title: 'Wildfire Detection from Sentinel-2',
-    description:
-      'Geospatial AI pipeline for wildfire detection using Sentinel-2 imagery, NASA FIRMS data and parameter-efficient LoRA-style fine-tuning.',
-    categories: ['research', 'spatial'],
-    tags: ['Sentinel-2', 'NASA FIRMS', 'LoRA', 'Jupyter'],
-    links: [{ label: 'GitHub', href: 'https://github.com/divyanatekar08/sentinel2-firms-lora-wildfire-detection' }],
-  },
-  {
-    id: 'weather',
-    title: 'Weather Intelligence App',
-    description: 'Full-stack weather application built for an AI Engineer technical assessment.',
-    categories: ['fullstack'],
-    tags: ['Python', 'Full Stack'],
-    links: [{ label: 'GitHub', href: 'https://github.com/divyanatekar08/weather-intelligence-app' }],
   },
 ];
 
