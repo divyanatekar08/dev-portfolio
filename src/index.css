@@ -456,6 +456,11 @@ h3 {
   object-fit: contain;
 }
 
+/* regular card shape, crop kept to the top of the image */
+.cover.cover-top img {
+  object-position: top;
+}
+
 /* phone screens: show the whole screen, never cropped */
 .cover-contain img {
   object-fit: contain;
