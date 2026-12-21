@@ -3,6 +3,7 @@ import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
 import homieBeforeAfter from './assets/projects/homie-before-after.jpg';
 import yourVillageHome from './assets/projects/yourvillage-home.png';
 import tomMap from './assets/projects/tom-nyc-map.jpg';
+import wildfireTiles from './assets/projects/wildfire-sentinel2-tiles.jpg';
 
 export const profile = {
   name: 'Divya Natekar',
@@ -104,6 +105,18 @@ export const projects = [
     links: [
       { label: 'GitHub', href: 'https://github.com/divyanatekar08/lidar-point-cloud' },
       { label: '3D model', href: 'https://skfb.ly/6TPSy' },
+    ],
+  },
+  {
+    id: 'wildfire',
+    title: 'Wildfire Detection from Satellite Imagery',
+    description:
+      'Sentinel-2 image tiles of California labelled with NASA FIRMS fire detections, classified by an EfficientNetV2B0 model with a LoRA-style adaptation layer: 91% accuracy and 0.97 AUC on held-out tiles.',
+    categories: ['ai', 'spatial'],
+    tags: ['Python', 'TensorFlow', 'LoRA', 'Google Earth Engine', 'Sentinel-2'],
+    image: wildfireTiles,
+    links: [
+      { label: 'GitHub', href: 'https://github.com/divyanatekar08/sentinel2-firms-lora-wildfire-detection' },
     ],
   },
 ];
