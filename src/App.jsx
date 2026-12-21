@@ -110,7 +110,7 @@ function Hero() {
 function Cover({ item, className = '' }) {
   if (item.image) {
     return (
-      <div className={`cover ${item.fit === 'contain' ? 'cover-contain' : ''} ${className}`}>
+      <div className={`cover ${item.fit ? `cover-${item.fit}` : ''} ${className}`}>
         <img src={item.image} alt={`${item.title}: project visual`} loading="lazy" />
       </div>
     );

@@ -448,6 +448,14 @@ h3 {
   object-fit: contain;
 }
 
+/* wide images such as before/after pairs: shown whole at their own shape */
+.cover.cover-natural img,
+.project-card .cover.cover-natural img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
 /* phone screens: show the whole screen, never cropped */
 .cover-contain img {
   object-fit: contain;

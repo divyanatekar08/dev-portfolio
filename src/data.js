@@ -1,6 +1,6 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
 import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
-import homieApp from './assets/projects/homie-app.jpg';
+import homieBeforeAfter from './assets/projects/homie-before-after.jpg';
 import yourVillageHome from './assets/projects/yourvillage-home.png';
 import tomMap from './assets/projects/tom-nyc-map.jpg';
 
@@ -25,7 +25,8 @@ export const profile = {
 export const featured = [
   {
     id: 'homie',
-    image: homieApp,
+    image: homieBeforeAfter,
+    fit: 'natural',
     title: 'Homie AI',
     kicker: '1st place · PM Accelerator Cohort 11',
     description:
@@ -62,7 +63,8 @@ export const featured = [
 export const projects = [
   {
     id: 'homie',
-    image: homieApp,
+    image: homieBeforeAfter,
+    fit: 'natural',
     title: 'Homie AI',
     description:
       'Agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas.',
