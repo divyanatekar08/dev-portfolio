@@ -145,25 +145,28 @@ function Work() {
 
 function Experience() {
   return (
-    <Section id="experience" title="Experience">
-      {experience.map((job) => (
-        <article key={job.role + job.period} className="row">
-          <div className="row-side">
-            <p>{job.period}</p>
-            <p className="meta">{job.place}</p>
-          </div>
-          <div>
-            <h3>{job.role}</h3>
-            <p className="org">{job.org}</p>
-            <ul>
-              {job.points.map((pt) => (
-                <li key={pt}>{pt}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      ))}
-    </Section>
+    <section id="experience" className="section container">
+      <h2>Experience</h2>
+      <ol className="timeline">
+        {experience.map((job) => (
+          <li key={job.role + job.period} className="stop">
+            <div className="stop-when">
+              <p>{job.period}</p>
+              <p className="meta">{job.place}</p>
+            </div>
+            <article className="stop-card glass">
+              <h3>{job.role}</h3>
+              <p className="org">{job.org}</p>
+              <ul className="points">
+                {job.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -189,22 +192,25 @@ function Skills() {
 
 function Education() {
   return (
-    <Section id="education" title="Education">
-      {education.map((e) => (
-        <article key={e.degree} className="row">
-          <div className="row-side">
-            <p>{e.period}</p>
-            {e.honor && <p className="meta">{e.honor}</p>}
-          </div>
-          <div>
+    <section id="education" className="section container">
+      <h2>Education</h2>
+      <div className="skills">
+        {education.map((e) => (
+          <article key={e.degree} className={`skill degree glass ${e.tone}`}>
+            <p className="meta">{e.period}</p>
             <h3>{e.degree}</h3>
             <p className="org">{e.school}</p>
-            <p>{e.detail}</p>
-            <p className="meta">{e.courses.join(', ')}</p>
-          </div>
-        </article>
-      ))}
-    </Section>
+            <p className="degree-detail">{e.detail}</p>
+            <ul className="pills">
+              {e.honor && <li className="honor">{e.honor}</li>}
+              {e.courses.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

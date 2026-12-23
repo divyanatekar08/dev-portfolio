@@ -170,6 +170,7 @@ export const skills = [
 
 export const education = [
   {
+    tone: 'lavender',
     degree: 'M.S. in Urban Data Science',
     school: 'New York University, Tandon School of Engineering',
     detail: 'Center for Urban Science + Progress · GPA 3.61 / 4.0',
@@ -178,6 +179,7 @@ export const education = [
     honor: 'CUSP Experiential Learning Scholar 2025',
   },
   {
+    tone: 'teal',
     degree: 'B.Tech in Computer Science and Engineering',
     school: 'Manipal University Jaipur',
     detail: 'Specialization in Cloud Computing',

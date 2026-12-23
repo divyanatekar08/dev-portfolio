@@ -334,17 +334,6 @@ h2 {
   margin-top: 2px;
 }
 
-.row ul:not(.pills) {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.row .org + p {
-  margin-top: 12px;
-}
-
 .row-links {
   display: flex;
   flex-wrap: wrap;
@@ -440,6 +429,96 @@ article .row-links .meta {
   margin-top: 12px;
 }
 
+/* ---------- Experience ---------- */
+.timeline {
+  --rail: 214px;
+  list-style: none;
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin-top: 40px;
+}
+
+/* the rail runs through the scan's colours, like height in an elevation plot */
+.timeline::before {
+  content: '';
+  position: absolute;
+  inset: 40px auto 40px calc(var(--rail) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--cloud-4), var(--cloud-3), var(--cloud-2), var(--cloud-1));
+  opacity: 0.55;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--rail) - 28px) minmax(0, 1fr);
+  column-gap: 64px;
+}
+
+.stop::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: calc(var(--rail) - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--dot);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dot) 22%, transparent), var(--shadow);
+}
+
+.stop:nth-child(1) {
+  --dot: var(--cloud-4);
+}
+
+.stop:nth-child(2) {
+  --dot: var(--cloud-2);
+}
+
+.stop:nth-child(3) {
+  --dot: var(--cloud-1);
+}
+
+.stop-when {
+  padding-top: 28px;
+  font-weight: 500;
+}
+
+.stop-when .meta {
+  font-weight: 400;
+}
+
+.stop-card {
+  padding: 28px 34px 32px;
+  border-radius: var(--radius);
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.points li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.points li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
 /* ---------- Skills ---------- */
 .skills {
   display: grid;
@@ -490,6 +569,25 @@ article .row-links .meta {
 
 .lavender {
   --tint: rgba(150, 120, 230, 0.18);
+}
+
+/* ---------- Education ---------- */
+.degree {
+  padding: 30px 32px 34px;
+}
+
+.degree h3 {
+  margin-top: 8px;
+  font-size: 1.55rem;
+}
+
+.degree-detail {
+  margin-top: 8px;
+}
+
+.degree .honor {
+  background: rgba(217, 177, 0, 0.24);
+  font-weight: 500;
 }
 
 /* ---------- Contact ---------- */
@@ -597,6 +695,35 @@ footer {
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 32px 24px 24px;
+  }
+
+  .timeline {
+    --rail: 8px;
+    gap: 36px;
+  }
+
+  .timeline::before {
+    inset-block: 12px 40px;
+  }
+
+  .stop {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+    padding-left: 34px;
+  }
+
+  .stop::before {
+    top: 5px;
+    left: 0;
+  }
+
+  .stop-when {
+    padding-top: 0;
+  }
+
+  .stop-card,
+  .degree {
+    padding: 22px 20px 26px;
   }
 
   .skills {
