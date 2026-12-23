@@ -26,10 +26,16 @@ const ICONS = {
   ),
 };
 
+function Icon({ name }) {
+  return (
+    <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">{ICONS[name]}</svg>
+  );
+}
+
 function IconLink({ label, href }) {
   return (
     <a className="icon-link glass" href={href} aria-label={label} title={label} {...(href.startsWith('mailto:') ? {} : external)}>
-      <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">{ICONS[label]}</svg>
+      <Icon name={label} />
     </a>
   );
 }
@@ -203,21 +209,34 @@ function Education() {
 
 function Contact() {
   const rows = [
-    ['Email', profile.email, `mailto:${profile.email}`],
-    ['LinkedIn', 'divya-yeshwant-natekar', profile.links.linkedin],
-    ['GitHub', 'divyanatekar08', profile.links.github],
+    ['Email', profile.email, `mailto:${profile.email}`, 'teal'],
+    ['LinkedIn', 'divya-yeshwant-natekar', profile.links.linkedin, 'indigo'],
+    ['GitHub', 'divyanatekar08', profile.links.github, 'lavender'],
   ];
   return (
-    <Section id="contact" title="Get in touch" aside={<p className="lede">{profile.availability}. Feel free to reach out.</p>}>
-      {rows.map(([label, value, href]) => (
-        <div key={label} className="row compact">
-          <p className="row-side">{label}</p>
-          <p className="row-links">
-            <a href={href} {...(href.startsWith('mailto:') ? {} : external)}>{value}</a>
-          </p>
+    <section id="contact" className="section container">
+      <div className="contact glass">
+        <div>
+          <h2>Get in touch</h2>
+          <p className="lede">{profile.availability}. Feel free to reach out.</p>
+          <a className="resume" href={profile.links.resume} {...external}>Read my resume</a>
         </div>
-      ))}
-    </Section>
+        <ul>
+          {rows.map(([label, value, href, tone]) => (
+            <li key={label}>
+              <a className={`contact-link ${tone}`} href={href} {...(href.startsWith('mailto:') ? {} : external)}>
+                <span className="contact-icon"><Icon name={label} /></span>
+                <span>
+                  <span className="meta">{label}</span>
+                  <span className="contact-value">{value}</span>
+                </span>
+                <span className="contact-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 

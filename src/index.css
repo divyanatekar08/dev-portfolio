@@ -304,6 +304,7 @@ h2 {
 
 .lede {
   margin-top: 14px;
+  text-wrap: balance;
 }
 
 .rows {
@@ -315,11 +316,6 @@ h2 {
   grid-template-columns: var(--side) minmax(0, 1fr);
   column-gap: var(--gap);
   padding-bottom: 60px;
-}
-
-.row.compact {
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
 }
 
 .row-side {
@@ -496,6 +492,74 @@ article .row-links .meta {
   --tint: rgba(150, 120, 230, 0.18);
 }
 
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 56px;
+  align-items: center;
+  padding: 52px 40px 52px 52px;
+  border-radius: var(--radius);
+}
+
+.contact .resume {
+  width: fit-content;
+  margin-top: 28px;
+}
+
+.contact ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px 14px 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-link:hover {
+  background: #fff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.contact-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tint);
+}
+
+.contact-link .meta,
+.contact-value {
+  display: block;
+  line-height: 1.4;
+}
+
+.contact-value {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.contact-arrow {
+  margin-left: auto;
+  color: var(--accent);
+  transition: transform 0.25s ease;
+}
+
+.contact-link:hover .contact-arrow {
+  transform: translateX(4px);
+}
+
 footer {
   padding: 56px 0 40px;
 }
@@ -529,8 +593,10 @@ footer {
     padding-bottom: 48px;
   }
 
-  .row.compact {
-    row-gap: 2px;
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 32px 24px 24px;
   }
 
   .skills {
@@ -572,6 +638,27 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .contact {
+    padding: 30px 16px 16px;
+  }
+
+  .contact > div {
+    padding-inline: 8px;
+  }
+
+  .contact-link {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .contact-value {
+    font-size: 1rem;
+  }
+
+  .contact-arrow {
+    display: none;
+  }
+
   .topbar-inner {
     flex-wrap: wrap;
     gap: 0;
