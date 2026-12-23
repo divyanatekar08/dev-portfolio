@@ -96,13 +96,17 @@ function Work() {
           </div>
           <div className="row-body">
             <p>{p.description}</p>
-            <p className="meta">{p.tags.join(', ')}</p>
-            {(p.links || p.note) && (
+            <ul className="pills">
+              {p.tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+              {p.note && <li className="note">{p.note}</li>}
+            </ul>
+            {p.links && (
               <p className="row-links">
-                {p.links?.map((l) => (
+                {p.links.map((l) => (
                   <a key={l.href} href={l.href} {...external}>{l.label}</a>
                 ))}
-                {p.note && <span className="meta">{p.note}</span>}
               </p>
             )}
           </div>
@@ -138,14 +142,21 @@ function Experience() {
 
 function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      {skills.map((s) => (
-        <div key={s.group} className="row compact">
-          <p className="row-side">{s.group}</p>
-          <p>{s.items.join(', ')}</p>
-        </div>
-      ))}
-    </Section>
+    <section id="skills" className="section container">
+      <h2>Skills</h2>
+      <div className="skills">
+        {skills.map((s) => (
+          <article key={s.group} className={`skill glass ${s.tone} ${s.size ?? ''}`}>
+            <h3>{s.group}</h3>
+            <ul className="pills">
+              {s.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

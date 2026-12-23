@@ -36,7 +36,7 @@ export const projects = [
       'A 6-step AI furniture-shopping assistant. I led the agents and ranking pod: an agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas, which took preference extraction from 17/24 to 24/24.',
     categories: ['ai', 'fullstack'],
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'LiteLLM', 'Langfuse'],
-    note: 'Team project',
+    note: 'Company NDA',
   },
   {
     id: 'village',
@@ -133,16 +133,40 @@ export const experience = [
   },
 ];
 
+// size: share of the row, half by default
 export const skills = [
-  { group: 'Languages', items: ['Python', 'SQL', 'TypeScript', 'Java', 'C++'] },
   {
     group: 'AI & LLMs',
+    tone: 'teal',
+    size: 'wide',
     items: ['LLM Agents & Tool Calling', 'RAG', 'Guardrails', 'LLM Evaluation', 'Fine-Tuning (LoRA)', 'Embeddings', 'LiteLLM', 'PyTorch', 'TensorFlow'],
   },
-  { group: 'ML & Data', items: ['Agent-Based Simulation', 'Point Clouds (RANSAC, KNN)', 'Spatial Analytics'] },
-  { group: 'Backend', items: ['FastAPI', 'Server-Sent Events', 'REST APIs', 'Next.js', 'Spring Boot'] },
-  { group: 'Data & Cloud', items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Alembic', 'Docker', 'Azure', 'Terraform', 'Kafka', 'Vercel'] },
-  { group: 'Testing & Observability', items: ['pytest', 'mypy', 'Ruff', 'GitHub Actions', 'Langfuse', 'Sentry'] },
+  {
+    group: 'Languages',
+    tone: 'indigo',
+    size: 'narrow',
+    items: ['Python', 'SQL', 'TypeScript', 'Java', 'C++'],
+  },
+  {
+    group: 'ML & Data',
+    tone: 'green',
+    items: ['Agent-Based Simulation', 'Point Clouds (RANSAC, KNN)', 'Spatial Analytics'],
+  },
+  {
+    group: 'Data & Cloud',
+    tone: 'lavender',
+    items: ['PostgreSQL', 'Supabase', 'SQLAlchemy', 'Alembic', 'Docker', 'Azure', 'Terraform', 'Kafka', 'Vercel'],
+  },
+  {
+    group: 'Backend',
+    tone: 'indigo',
+    items: ['FastAPI', 'Server-Sent Events', 'REST APIs', 'Next.js', 'Spring Boot'],
+  },
+  {
+    group: 'Testing & Observability',
+    tone: 'teal',
+    items: ['pytest', 'mypy', 'Ruff', 'GitHub Actions', 'Langfuse', 'Sentry'],
+  },
 ];
 
 export const education = [
