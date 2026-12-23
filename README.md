@@ -1,6 +1,6 @@
 <div align="center">
 
-<p><a href="https://divya-natekar-portfolio.vercel.app"><img src="docs/banner.svg" alt="Divya Natekar, AI Engineer. I build LLM agents, ranking systems and the evaluation pipelines that keep them honest." width="100%"></a></p>
+<p><a href="https://divya-natekar-portfolio.vercel.app"><img src="docs/banner.svg" alt="Divya Natekar, AI Engineer. I build LLM agents, ranking systems and the evaluation pipelines." width="100%"></a></p>
 
 [![Visit the live site](https://img.shields.io/badge/Visit_the_live_site-2A2766?style=for-the-badge&logo=vercel&logoColor=white)](https://divya-natekar-portfolio.vercel.app) [![Read my resume](https://img.shields.io/badge/Read_my_resume-087A74?style=for-the-badge)](https://divya-natekar-portfolio.vercel.app/Divya_Natekar_Resume.pdf) [![LinkedIn](https://img.shields.io/badge/LinkedIn-7C6CC8?style=for-the-badge)](https://www.linkedin.com/in/divya-yeshwant-natekar/)
 
