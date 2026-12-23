@@ -1,5 +1,5 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
-import homieBeforeAfter from './assets/projects/homie-before-after.jpg';
+import homieRoom from './assets/projects/homie-room.jpg';
 import yourVillageHome from './assets/projects/yourvillage-home.png';
 import tomMap from './assets/projects/tom-nyc-map.jpg';
 import wildfireTiles from './assets/projects/wildfire-sentinel2-tiles.jpg';
@@ -28,8 +28,7 @@ export const profile = {
 export const projects = [
   {
     id: 'homie',
-    image: homieBeforeAfter,
-    lead: true,
+    image: homieRoom,
     title: 'Homie AI',
     kicker: '1st place · PM Accelerator Cohort 11',
     description:

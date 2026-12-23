@@ -187,14 +187,53 @@ h2 {
   line-height: 1.5;
 }
 
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 28px 0 14px;
+.hero-text .meta {
+  margin-top: 12px;
+  font-size: 1rem;
 }
 
-.hero-links a,
+.hero-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.resume,
+.icon-link {
+  height: 50px;
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resume {
+  display: flex;
+  align-items: center;
+  padding: 0 26px;
+  margin-right: 6px;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #3b3790, var(--ink));
+  color: #fff;
+  font-weight: 500;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 12px 26px -10px rgba(42, 39, 102, 0.65);
+}
+
+.icon-link {
+  width: 50px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px -8px rgba(42, 39, 102, 0.35);
+}
+
+.icon-link:hover {
+  color: var(--accent);
+}
+
+.resume:hover,
+.icon-link:hover {
+  transform: translateY(-3px);
+}
+
 .row-links a {
   color: var(--accent);
   font-weight: 500;
@@ -205,8 +244,6 @@ h2 {
   transition: text-decoration-color 0.2s ease;
 }
 
-.hero-links .resume,
-.hero-links a:hover,
 .row-links a:hover {
   text-decoration-color: currentColor;
 }
@@ -395,15 +432,15 @@ article .row-links .meta {
   object-position: top;
 }
 
-#work .row:not(.lead) {
+#work .row {
   grid-template-rows: auto 1fr;
 }
 
-#work .row:not(.lead) .shot {
+#work .row .shot {
   grid-row: 1 / 3;
 }
 
-#work .row:not(.lead) .row-body {
+#work .row .row-body {
   margin-top: 12px;
 }
 
@@ -459,13 +496,6 @@ article .row-links .meta {
   --tint: rgba(150, 120, 230, 0.18);
 }
 
-/* the lead project opens the section at full width */
-.row.lead .shot {
-  grid-column: 1 / -1;
-  aspect-ratio: auto;
-  margin-bottom: 28px;
-}
-
 footer {
   padding: 56px 0 40px;
 }
@@ -512,16 +542,12 @@ footer {
     grid-column: auto;
   }
 
-  #work .row:not(.lead) .shot {
+  #work .row .shot {
     grid-row: auto;
   }
 
   #work .row .row-body {
     margin-top: 0;
-  }
-
-  .row.lead .shot {
-    margin-bottom: 0;
   }
 
   .shot,
@@ -564,7 +590,21 @@ footer {
   }
 
   .hero-links {
-    gap: 8px 16px;
+    gap: 8px;
+  }
+
+  .resume,
+  .icon-link {
+    height: 44px;
+  }
+
+  .icon-link {
+    width: 44px;
+  }
+
+  .resume {
+    padding: 0 16px;
+    margin-right: 0;
     font-size: 1rem;
   }
 
