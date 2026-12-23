@@ -16,7 +16,7 @@ The MIT License in [`LICENSE`](LICENSE) covers the source code of this site. The
 
 ## Icons
 
-The GitHub and LinkedIn icons in `src/App.jsx` come from [Bootstrap Icons](https://github.com/twbs/icons) v1.11.3, under the license below. The GitHub and LinkedIn names and logos are trademarks of their owners.
+The GitHub, LinkedIn, box and award icons in `src/App.jsx` come from [Bootstrap Icons](https://github.com/twbs/icons) v1.11.3, under the license below. The GitHub and LinkedIn names and logos are trademarks of their owners.
 
 `public/favicon.svg` is the default icon of the [Vite](https://github.com/vitejs/vite) project template.
 

@@ -125,7 +125,7 @@ Thank you to the people whose work appears on this site.
 | **European Union, Copernicus programme** | Sentinel-2 images in the wildfire project | Contains modified Copernicus Sentinel data (2021) |
 | **[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/)** | Fire detections used to label the wildfire tiles | Acknowledged as the data source |
 | **The Geist Project Authors** | [Geist](https://github.com/vercel/geist-font) typeface | SIL Open Font License 1.1 |
-| **The Bootstrap Authors** | GitHub and LinkedIn icons, from [Bootstrap Icons](https://github.com/twbs/icons) | MIT License |
+| **The Bootstrap Authors** | GitHub, LinkedIn, box and award icons, from [Bootstrap Icons](https://github.com/twbs/icons) | MIT License |
 
 Full notices are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

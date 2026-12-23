@@ -234,20 +234,6 @@ h2 {
   transform: translateY(-3px);
 }
 
-.row-links a {
-  color: var(--accent);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: rgba(8, 122, 116, 0.3);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 0.2s ease;
-}
-
-.row-links a:hover {
-  text-decoration-color: currentColor;
-}
-
 .hero-photo {
   width: clamp(200px, 26vw, 324px);
   aspect-ratio: 1;
@@ -318,35 +304,39 @@ h2 {
   padding-bottom: 60px;
 }
 
-.row-side {
-  font-weight: 500;
-}
-
-.row-side .meta {
-  font-weight: 400;
-}
-
 .row .meta {
   margin-top: 12px;
-}
-
-.row-side .meta {
-  margin-top: 2px;
 }
 
 .row-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
-  overflow-wrap: anywhere;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-article .row-links {
-  margin-top: 12px;
+.row-links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 17px 7px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.6));
+  box-shadow: inset 0 0 0 1px rgba(33, 145, 140, 0.28), 0 6px 16px -8px rgba(42, 39, 102, 0.4);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: transform 0.25s ease, color 0.25s ease, background 0.25s ease;
 }
 
-article .row-links .meta {
-  margin: 0;
+.row-links svg {
+  width: 17px;
+  height: 17px;
+}
+
+.row-links a:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
 }
 
 /* ---------- Work ---------- */
@@ -578,16 +568,45 @@ article .row-links .meta {
 
 .degree h3 {
   margin-top: 8px;
-  font-size: 1.55rem;
+  font-size: 1.4rem;
 }
 
 .degree-detail {
   margin-top: 8px;
 }
 
-.degree .honor {
-  background: rgba(217, 177, 0, 0.24);
-  font-weight: 500;
+.award {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, rgba(217, 177, 0, 0.24), rgba(255, 255, 255, 0.55));
+  box-shadow: inset 0 0 0 1px rgba(217, 177, 0, 0.32);
+}
+
+.award-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #f3d759, #d9b100);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 6px 14px -6px rgba(150, 120, 0, 0.7);
+}
+
+.award-title {
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.award .meta {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  line-height: 1.4;
 }
 
 /* ---------- Contact ---------- */

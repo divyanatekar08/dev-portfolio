@@ -176,7 +176,7 @@ export const education = [
     detail: 'Center for Urban Science + Progress · GPA 3.61 / 4.0',
     period: 'Sept 2024 – May 2026',
     courses: ['Machine Learning for Cities', 'Urban Computing & AI', 'Applied Data Science', 'Advanced Spatial Analytics', 'Virtual & Augmented Reality', 'Data Governance, Ethics & Privacy'],
-    honor: 'CUSP Experiential Learning Scholar 2025',
+    award: { title: 'CUSP Experiential Learning Scholar', detail: 'NYU Tandon · 2025' },
   },
   {
     tone: 'teal',
@@ -185,5 +185,6 @@ export const education = [
     detail: 'Specialization in Cloud Computing',
     period: 'July 2019 – July 2023',
     courses: ['Data Structures & Algorithms', 'Design & Analysis of Algorithms', 'Operating Systems', 'Database Management Systems', 'Computer Networks', 'AI & Soft Computing', 'Machine Learning', 'Cloud Computing & Virtualization'],
+    award: { title: 'Team Honorable Mention', detail: 'Techstars Startup Weekend Jaipur · Jan 2020' },
   },
 ];
