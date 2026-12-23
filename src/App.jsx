@@ -45,9 +45,11 @@ function Hero() {
           </p>
           <p className="meta">{profile.availability}</p>
         </div>
-        <img className="hero-photo" src={profilePic} alt="Divya Natekar" />
+        <div className="hero-photo glass">
+          <img src={profilePic} alt="Divya Natekar" />
+        </div>
       </div>
-      <dl className="results">
+      <dl className="results glass">
         {profile.results.map((r) => (
           <div key={r.value}>
             <dt>{r.label}</dt>
