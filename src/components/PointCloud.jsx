@@ -81,12 +81,12 @@ export default function PointCloud() {
       const scrolled = Math.min(1, window.scrollY / (h * 0.7));
       const photo = document.querySelector('.hero-photo')?.getBoundingClientRect();
       // beside the photo, not behind it
-      const mid = photo ? (wide ? photo.left + photo.width / 2 + w * 0.15 : w * 0.76 - w * 0.26 * scrolled) : w * 0.8;
+      const mid = photo ? photo.left + photo.width / 2 + (wide ? w * 0.15 : w * 0.4) : w * 0.85;
       const base = photo ? photo.top + window.scrollY + photo.height / 2 + (wide ? h * 0.15 : 0) : h / 2;
       const depth = window.scrollY / Math.max(1, document.documentElement.scrollHeight - h);
       const fade = 1 - 0.82 * scrolled;
-      const dot = wide ? 1.8 : 1.3;
-      const scale = wide ? Math.min(w * 0.265, h * 0.5) : w * (0.225 + 0.3 * scrolled); // small screens: a whole small city next to the photo
+      const dot = 1.8;
+      const scale = wide ? Math.min(w * 0.265, h * 0.5) : w * 0.5;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
       const tilt = 0.5 + 0.9 * depth; // street view at the top, plan view at the end
@@ -102,7 +102,10 @@ export default function PointCloud() {
       });
       projected.sort((a, b) => b[2] - a[2]);
       for (const [px, py, zz, y] of projected) {
-        ctx.globalAlpha = Math.max(0, fade * (0.35 + 0.5 * (1 - (zz + 1) / 2)));
+        // small screens: dots soften around the photo, so it reads as in front of the scan
+        const gap = !wide && photo ? Math.hypot(px - photo.left - photo.width / 2, py - photo.top - photo.height / 2) - photo.width / 2 : 99;
+        const clear = gap > 34 ? 1 : gap > 0 ? 0.12 + 0.88 * (gap / 34) ** 2 : 0.5;
+        ctx.globalAlpha = Math.max(0, clear * fade * (0.35 + 0.5 * (1 - (zz + 1) / 2)));
         ctx.fillStyle = colourFor(y);
         ctx.fillRect(px, py, dot, dot);
       }
