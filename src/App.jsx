@@ -6,8 +6,8 @@ import { profile, featured, projects, filters, experience, skills, education } f
 const YEAR = new Date().getFullYear();
 
 const NAV = [
-  ['home', 'Home'],
-  ['featured', 'Featured'],
+  ['home', 'Top'],
+  ['work', 'Work'],
   ['projects', 'Projects'],
   ['experience', 'Experience'],
   ['education', 'Education'],
@@ -55,53 +55,86 @@ function ThemeToggle() {
   );
 }
 
-function Navbar() {
+function TopBar() {
   return (
-    <div className="nav-wrap">
-      <nav className="nav-pill" aria-label="Sections">
-        {NAV.map(([id, label]) => (
-          <a key={id} href={`#${id}`}>
-            {label}
-          </a>
-        ))}
-      </nav>
-      <ThemeToggle />
+    <div className="topbar">
+      <div className="topbar-inner container">
+        <a className="wordmark" href="#home">Divya Natekar</a>
+        <nav aria-label="Sections">
+          {NAV.slice(1).map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{label}</a>
+          ))}
+        </nav>
+        <ThemeToggle />
+      </div>
     </div>
   );
 }
 
+// The colour key of a LiDAR elevation plot, used as the page's position marker.
+function ElevationScale() {
+  const [active, setActive] = useState('home');
+  useEffect(() => {
+    const onScroll = () => {
+      const line = window.innerHeight * 0.4;
+      let current = 'home';
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      setActive(atEnd ? 'contact' : current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+  return (
+    <nav className="scale" aria-label="Page position">
+      {NAV.map(([id, label]) => (
+        <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined}>
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 function Hero() {
+  const { links, email } = profile;
   return (
     <header id="home" className="hero">
       <PointCloud />
       <div className="hero-inner container">
-        <div className="hero-text">
-          <p className="eyebrow">{profile.role}</p>
+        <div className="hero-top">
+          <figure className="scan-frame">
+            <img src={profilePic} alt="Divya Natekar" />
+          </figure>
+        </div>
+        <div className="hero-title">
           <h1>{profile.name}</h1>
-          <p className="tagline">{profile.tagline}</p>
-
-          <div className="currently">
-            <p className="label">
-              <span className="live-dot" aria-hidden="true" /> Currently
+          <div className="hero-side">
+            <p className="tagline">{profile.role}. {profile.tagline}</p>
+            <p className="hero-links">
+              <a className="resume" href={links.resume} target="_blank" rel="noopener noreferrer">Read my resume</a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={`mailto:${email}`}>Email</a>
             </p>
-            <ol>
-              {profile.currently.map((line, i) => (
-                <li key={line}>
-                  <span className="num">{String(i + 1).padStart(2, '0')}</span>
-                  {line}
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="pill-row">
-            <a className="pill pill-primary" href={profile.links.resume} target="_blank" rel="noopener noreferrer">Resume</a>
-            <a className="pill" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a className="pill" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a className="pill" href={`mailto:${profile.email}`}>Email</a>
           </div>
         </div>
-        <img className="hero-photo" src={profilePic} alt="Divya Natekar" />
+        <dl className="results">
+          {profile.results.map((r) => (
+            <div key={r.value}>
+              <dt>{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </header>
   );
@@ -128,56 +161,30 @@ function Cover({ item, className = '' }) {
   );
 }
 
-function Featured() {
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const count = featured.length;
-
-  useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setIndex((i) => (i + 1) % count), 7000);
-    return () => clearInterval(id);
-  }, [paused, count]);
-
-  const slide = featured[index];
+function Work() {
+  const [open, setOpen] = useState(featured[0].id);
+  const item = featured.find((f) => f.id === open);
   return (
-    <section id="featured" className="section container">
-      <div className="section-head">
-        <h2>Featured</h2>
-        <div className="carousel-arrows">
-          <button onClick={() => setIndex((index - 1 + count) % count)} aria-label="Previous project">←</button>
-          <button onClick={() => setIndex((index + 1) % count)} aria-label="Next project">→</button>
+    <section id="work" className="section container">
+      <h2>Selected work</h2>
+      <div className="work">
+        <div className="work-stage">
+          <Cover item={item} key={item.id} />
         </div>
+        <ul className="work-index">
+          {featured.map((f) => (
+            <li key={f.id} className={f.id === open ? 'open' : ''}>
+              <button aria-expanded={f.id === open} onClick={() => setOpen(f.id)}>{f.title}</button>
+              {f.id === open && (
+                <div className="work-detail">
+                  <p className="work-kicker">{f.kicker}</p>
+                  <p>{f.description}</p>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
-      <article
-        className="feature-card"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocus={() => setPaused(true)}
-        onBlur={() => setPaused(false)}
-      >
-        <Cover item={slide} className="feature-cover" key={slide.id} />
-        <div className="feature-body">
-          <p className="mono">{slide.kicker}</p>
-          <h3>{slide.title}</h3>
-          <p>{slide.description}</p>
-          <div className="feature-foot">
-            <div className="dots" role="tablist" aria-label="Featured projects">
-              {featured.map((f, i) => (
-                <button
-                  key={f.id}
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-label={f.title}
-                  className={i === index ? 'dot active' : 'dot'}
-                  onClick={() => setIndex(i)}
-                />
-              ))}
-            </div>
-            <a className="text-link" href={`#project-${slide.id}`}>View details →</a>
-          </div>
-        </div>
-      </article>
     </section>
   );
 }
@@ -187,7 +194,7 @@ function Projects() {
   const shown = active === 'all' ? projects : projects.filter((p) => p.categories.includes(active));
   return (
     <section id="projects" className="section container">
-      <div className="section-head">
+      <div className="projects-head">
         <h2>Projects</h2>
         <div className="filters" role="group" aria-label="Filter projects">
           {filters.map((f) => (
@@ -207,18 +214,13 @@ function Projects() {
           <article key={p.id} id={`project-${p.id}`} className="project-card">
             <Cover item={p} />
             <div className="project-body">
-              <p className="mono">Project · {String(projects.indexOf(p) + 1).padStart(2, '0')}</p>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
-              <div className="chips">
-                {p.tags.map((t) => (
-                  <span key={t} className="chip">{t}</span>
-                ))}
-              </div>
+              <p className="stack">{p.tags.join(', ')}</p>
               <div className="project-links">
                 {p.links?.map((l) => (
                   <a key={l.href} className="text-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                    {l.label} →
+                    {l.label}
                   </a>
                 ))}
                 {p.note && <span className="note">{p.note}</span>}
@@ -300,25 +302,29 @@ function Education() {
 }
 
 function Contact() {
+  const rows = [
+    ['Email', profile.email, `mailto:${profile.email}`],
+    ['LinkedIn', 'divya-yeshwant-natekar', profile.links.linkedin],
+    ['GitHub', 'divyanatekar08', profile.links.github],
+    ['Resume', 'PDF', profile.links.resume],
+  ];
   return (
     <section id="contact" className="section contact container">
-      <h2 className="contact-title">Get in touch</h2>
-      <p className="muted contact-lead">Open to AI Engineer and ML Engineer roles. Feel free to reach out.</p>
-      <div className="contact-grid">
-        <a href={`mailto:${profile.email}`}>
-          <span className="mono">Email</span>
-          <span>{profile.email}</span>
-        </a>
-        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
-          <span className="mono">LinkedIn</span>
-          <span>divya-yeshwant-natekar</span>
-        </a>
-        <a href={profile.links.github} target="_blank" rel="noopener noreferrer">
-          <span className="mono">GitHub</span>
-          <span>divyanatekar08</span>
-        </a>
+      <div>
+        <h2>Get in touch</h2>
+        <p className="muted contact-lead">Open to AI Engineer and ML Engineer roles. Feel free to reach out.</p>
       </div>
-      <p className="footer mono">© {YEAR} Divya Natekar</p>
+      <ul className="contact-rows">
+        {rows.map(([label, value, href]) => (
+          <li key={label}>
+            <a href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+              <span>{label}</span>
+              <span>{value}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="footer">© {YEAR} Divya Natekar</p>
     </section>
   );
 }
@@ -326,10 +332,11 @@ function Contact() {
 export default function App() {
   return (
     <>
-      <Navbar />
+      <TopBar />
+      <ElevationScale />
       <Hero />
       <main>
-        <Featured />
+        <Work />
         <Projects />
         <Experience />
         <Education />

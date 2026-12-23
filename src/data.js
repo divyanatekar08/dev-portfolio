@@ -17,10 +17,11 @@ export const profile = {
     linkedin: 'https://www.linkedin.com/in/divya-yeshwant-natekar/',
     resume: '/Divya_Natekar_Resume.pdf',
   },
-  currently: [
-    'Pod lead, Agents & Ranking at Homie AI: 1st place, PM Accelerator Cohort 11',
-    'Building evaluation sets and guardrails for tool-using LLM agents',
-    'Open to AI Engineer and ML Engineer roles',
+  results: [
+    { value: '1st', label: 'place in PM Accelerator Cohort 11, with Homie AI' },
+    { value: '24/24', label: 'on the preference extraction eval, up from 17/24' },
+    { value: '0.97', label: 'AUC detecting wildfires in satellite tiles' },
+    { value: '1.36M', label: 'LiDAR points in the Brooklyn street scan' },
   ],
 };
 

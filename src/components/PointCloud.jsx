@@ -80,7 +80,7 @@ export default function PointCloud() {
       const colourFor = (y) => (y < 0.02 ? stops[0] : stops[Math.min(3, 1 + Math.floor((y / 1.05) * 3))]);
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = blend;
-      const scale = Math.min(w * 0.5, h) * 0.5;
+      const scale = Math.min(w * 0.62, h) * 0.56;
       const cos = Math.cos(angle);
       const sin = Math.sin(angle);
       const tilt = 0.55;
@@ -91,8 +91,8 @@ export default function PointCloud() {
         const yy = ry * Math.cos(tilt) - rz * Math.sin(tilt);
         const zz = ry * Math.sin(tilt) + rz * Math.cos(tilt);
         const p = 2.6 / (2.6 + zz);
-        const cx = w > 820 ? w * 0.6 : w / 2;
-        return [cx + rx * scale * p, h / 2 - yy * scale * p, zz, y];
+        const cx = w > 820 ? w * 0.56 : w / 2;
+        return [cx + rx * scale * p, h * (w > 820 ? 0.47 : 0.24) - yy * scale * p, zz, y];
       });
       projected.sort((a, b) => b[2] - a[2]);
       for (const [px, py, zz, y] of projected) {
