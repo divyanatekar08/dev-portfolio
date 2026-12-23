@@ -1,7 +1,5 @@
 import lidarPointCloud from './assets/projects/lidar-point-cloud.jpg';
-import lidarVoxels from './assets/projects/lidar-voxelisation.jpg';
 import homieBeforeAfter from './assets/projects/homie-before-after.jpg';
-import homieAfter from './assets/projects/homie-after.jpg';
 import yourVillageHome from './assets/projects/yourvillage-home.png';
 import tomMap from './assets/projects/tom-nyc-map.jpg';
 import wildfireTiles from './assets/projects/wildfire-sentinel2-tiles.jpg';
@@ -9,6 +7,7 @@ import wildfireTiles from './assets/projects/wildfire-sentinel2-tiles.jpg';
 export const profile = {
   name: 'Divya Natekar',
   role: 'AI Engineer',
+  availability: 'Open to AI Engineer and ML Engineer roles',
   tagline:
     'I build LLM agents, ranking systems and the evaluation pipelines that keep them honest.',
   email: 'dyn2009@nyu.edu',
@@ -25,51 +24,16 @@ export const profile = {
   ],
 };
 
-export const featured = [
-  {
-    id: 'homie',
-    image: homieBeforeAfter,
-    fit: 'natural',
-    title: 'Homie AI',
-    kicker: '1st place · PM Accelerator Cohort 11',
-    description:
-      'A 6-step AI furniture-shopping assistant. I led the agents and ranking pod: the tool-using agent loop, per-step guardrails, the ranking pipeline and an evaluation system that took preference extraction from 17/24 to 24/24.',
-  },
-  {
-    id: 'lidar',
-    title: 'Transient Object Removal in Urban LiDAR',
-    kicker: 'NYU CUSP research · Experiential Learning Scholarship',
-    description:
-      'Separating permanent buildings from pedestrians, vehicles and clutter in dense 3D scans of a Brooklyn intersection, using RANSAC and KNN classification.',
-    image: lidarVoxels,
-  },
-  {
-    id: 'tom',
-    image: tomMap,
-    title: 'Thinking on the Move',
-    kicker: 'NYU CUSP capstone · Downtown Brooklyn Partnership',
-    description:
-      'An LLM agent-based simulation of urban consumption choices from mobility traces, with Llama-3.1-8B and Qwen2.5-7B fine-tuned using LoRA.',
-  },
-  {
-    id: 'village',
-    image: yourVillageHome,
-    fit: 'top',
-    title: 'Your Village',
-    kicker: 'Lead engineer · PM Accelerator',
-    description:
-      'A conversational AI relationship manager: voice memos in, grounded nudges out. Whisper streaming, entity extraction and zero-retention audio.',
-  },
-];
-
 // category keys: ai, fullstack, research, spatial
 export const projects = [
   {
     id: 'homie',
-    image: homieAfter,
+    image: homieBeforeAfter,
+    lead: true,
     title: 'Homie AI',
+    kicker: '1st place · PM Accelerator Cohort 11',
     description:
-      'Agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas.',
+      'A 6-step AI furniture-shopping assistant. I led the agents and ranking pod: an agent loop with per-step tool permissions, a ranking pipeline with AI match rating, a streaming chat API and an automated evaluation system built on golden scenarios and synthetic personas, which took preference extraction from 17/24 to 24/24.',
     categories: ['ai', 'fullstack'],
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'LiteLLM', 'Langfuse'],
     note: 'Team project',
@@ -79,8 +43,9 @@ export const projects = [
     image: yourVillageHome,
     fit: 'top',
     title: 'Your Village',
+    kicker: 'Lead engineer · PM Accelerator',
     description:
-      'AI relationship manager that turns voice memos into contacts, commitments and dates, then nudges you at the right time, grounded in versioned context snapshots.',
+      'AI relationship manager that turns voice memos into contacts, commitments and dates, then nudges you at the right time, grounded in versioned context snapshots. Whisper streaming, entity extraction and zero-retention audio.',
     categories: ['ai', 'fullstack'],
     tags: ['Next.js', 'Supabase', 'Whisper', 'Gemini', 'Langfuse'],
     note: 'Company NDA',
@@ -89,8 +54,9 @@ export const projects = [
     id: 'tom',
     image: tomMap,
     title: 'Thinking on the Move',
+    kicker: 'NYU CUSP capstone · Downtown Brooklyn Partnership',
     description:
-      'LLM agent-based simulation of urban consumption choices, with synthetic personas across regional demographics choosing between real points of interest.',
+      'LLM agent-based simulation of urban consumption choices from mobility traces, with synthetic personas across regional demographics choosing between real points of interest. Llama-3.1-8B and Qwen2.5-7B fine-tuned using LoRA.',
     categories: ['ai', 'research', 'spatial'],
     tags: ['LLM Agents', 'LoRA', 'Llama-3.1', 'Qwen2.5', 'Embeddings'],
     note: 'Company NDA',
@@ -98,8 +64,9 @@ export const projects = [
   {
     id: 'lidar',
     title: 'Transient Object Removal in Urban LiDAR',
+    kicker: 'NYU CUSP research · Experiential Learning Scholarship',
     description:
-      'Dense 3D scans of the Jay St – Willoughby St intersection, filtered with RANSAC and KNN classification to keep buildings and remove moving clutter.',
+      'Dense 3D scans of the Jay St – Willoughby St intersection, filtered with RANSAC and KNN classification to keep buildings and remove pedestrians, vehicles and other moving clutter.',
     categories: ['research', 'spatial'],
     tags: ['Python', 'Open3D', 'RANSAC', 'KNN', 'Point Clouds'],
     image: lidarPointCloud,
