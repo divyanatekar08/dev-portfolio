@@ -6,13 +6,13 @@ The MIT License in [`LICENSE`](LICENSE) covers the source code of this site. The
 
 | File | Author and source | Terms |
 |---|---|---|
-| `src/assets/projects/lidar-point-cloud.jpg`<br>`src/assets/projects/lidar-voxelisation.jpg` | [Jay St / Willoughby St in Brooklyn](https://sketchfab.com/3d-models/jay-st-willoughby-st-in-brooklyn-b91817d516da42f08ef757b90940f6c6), a laser scan by [Vũ Võ](https://sketchfab.com/vuvo). Changes: the scan was processed and plotted as images. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `src/assets/projects/tom-nyc-map.jpg` | Basemap © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, © [CARTO](https://carto.com/attributions) | Terms of each provider |
-| `src/assets/projects/wildfire-sentinel2-tiles.jpg` | Contains modified Copernicus Sentinel data (2021). Fire labels from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/). | Terms of each provider |
+| `src/assets/projects/lidar-point-cloud.jpg`<br>`src/assets/projects/lidar-voxelisation.jpg`<br>`docs/project-lidar.svg` | [Jay St / Willoughby St in Brooklyn](https://sketchfab.com/3d-models/jay-st-willoughby-st-in-brooklyn-b91817d516da42f08ef757b90940f6c6), a laser scan by [Vũ Võ](https://sketchfab.com/vuvo). Changes: the scan was processed and plotted as images. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `src/assets/projects/tom-nyc-map.jpg`<br>`docs/project-tom.svg` | Basemap © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, © [CARTO](https://carto.com/attributions) | Terms of each provider |
+| `src/assets/projects/wildfire-sentinel2-tiles.jpg`<br>`docs/project-wildfire.svg` | Contains modified Copernicus Sentinel data (2021). Fire labels from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/). | Terms of each provider |
 
 ## Font
 
-[Geist](https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors, is licensed under the [SIL Open Font License 1.1](https://openfontlicense.org). It is loaded from Google Fonts and is not stored in this repository.
+[Geist](https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors, is licensed under the [SIL Open Font License 1.1](https://openfontlicense.org). The site loads it from Google Fonts. The README banner, `docs/banner.svg`, has a copy of its Latin characters embedded.
 
 ## Icons
 
