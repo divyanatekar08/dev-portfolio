@@ -9,7 +9,7 @@ export const profile = {
   role: 'AI Engineer',
   availability: 'Open to AI Engineer and ML Engineer roles',
   tagline:
-    'I build LLM agents, ranking systems and the evaluation pipelines that keep them honest.',
+    'I build LLM agents, ranking systems and the evaluation pipelines.',
   email: 'dyn2009@nyu.edu',
   links: {
     github: 'https://github.com/divyanatekar08',
